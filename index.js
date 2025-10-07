@@ -7,8 +7,8 @@
 // const readline = require('readline');
 require('dotenv').config();
 
-const db = require('./db');
-const ui = require('./input');
+const db = require('./cli/db');
+const ui = require('./cli/input');
 
 const dbConfig = {
   host: process.env.DB_HOST,
