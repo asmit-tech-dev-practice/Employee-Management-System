@@ -92,6 +92,33 @@ async function addEmployee(client, employee) {
   }
 }
 
+async function listEmployees(client) {
+  try {
+    const result = await client.query('SELECT id, name, dept FROM employees ORDER BY id');
+    return result.rows;
+  } catch (error) {
+    console.error('Could not list employees. Error:', error);
+    return [];
+  }
+}
+
+async function deleteEmployee(client, id) {
+  const ID = String(id || '').trim();
+
+  if (!ID) {
+    console.log('Employee id is missing.');
+    return false;
+  }
+
+  try {
+    const result = await client.query('DELETE FROM employees WHERE id = $1', [ID]);
+    return result.rowCount > 0;
+  } catch (error) {
+    console.error('Could not delete employee. Error:', error);
+    return false;
+  }
+}
+
 module.exports = {
   createClient,
   connectClient,
@@ -99,4 +126,6 @@ module.exports = {
   ensureDatabaseConnection,
   findEmployeeById,
   addEmployee,
+  listEmployees,
+  deleteEmployee,
 };
